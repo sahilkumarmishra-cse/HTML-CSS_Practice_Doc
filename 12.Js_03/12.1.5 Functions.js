@@ -209,7 +209,7 @@ console.log(result); // Output: 15
 
 
 
-//Write a function named (BasicStudentDetails) that create a new arrays of objects {Name, Email, Phone} and return the new array of objects. The function should take an array of student objects as input, where each student object contains properties like name, email, and phone. The function should extract these properties and create a new array of objects with only the specified properties.
+//1.Write a function named (BasicStudentDetails) that create a new arrays of objects {Name, Email, Phone} and return the new array of objects. The function should take an array of student objects as input, where each student object contains properties like name, email, and phone. The function should extract these properties and create a new array of objects with only the specified properties.
 
 
 function BasicStudentDetails(students) {
@@ -228,9 +228,9 @@ console.log('Basic student details:', basicDetails);
 
 
 
-//Write a program to get the Total Marks using reduce() method and get the percentage.
-// Implementation: compute total marks and percentage for each student.
+//2.Write a program to get the Total Marks using reduce() method and get the percentage.
 
+// Implementation: compute total marks and percentage for each student.
 // Each student object should have a `name` and a `marks` array.
 function Percentage(students, maxPerSubject = 100) 
 {
@@ -259,3 +259,370 @@ results.forEach(r => {
 
 });
 
+
+//3.Create a program to add 2 number
+
+//create a function createArray by using the factory function that push() element onto array and return array
+
+// Method 1
+// Factory Function
+function createArray() {
+    const arr = [];
+
+    return {
+        push: function(element) {
+            arr.push(element);
+        },
+
+        getArray: function() {
+            return arr;
+        }
+    };
+}
+
+const myArray = createArray();
+
+myArray.push(10);
+myArray.push(20);
+myArray.push(30);
+myArray.push(40);
+myArray.push(50);
+
+console.log(myArray.getArray());
+
+//Method 2
+function createArray() {
+    return {
+        array: [],
+
+        push: function(element) {
+            this.array.push(element);
+        }
+    };
+}
+
+const myArray = createArray();
+
+myArray.push(10);
+myArray.push(20);
+myArray.push(30);
+myArray.push(40);
+myArray.push(50);
+
+console.log(myArray.array);
+
+
+//New Practice problem on the Factory Function
+
+function createBankAccount(accountHolder, mobile, email, initialBalance) {
+  // 'balance' is a private variable thanks to Closure. 
+  // It cannot be accessed directly from outside the function.
+  let balance = initialBalance;
+
+  return {
+    // Public Properties
+    accountHolder: accountHolder,
+    mobile: mobile,
+    email: email,
+
+    // Methods
+    deposit: function (amount) {
+      if (amount > 0) {
+        balance += amount;
+        console.log(`Successfully deposited $${amount}.`);
+      } else {
+        console.log("Deposit amount must be positive.");
+      }
+    },
+
+    withdraw: function (amount) {
+      if (amount > balance) {
+        console.log("Insufficient funds!");
+      } else if (amount <= 0) {
+        console.log("Withdrawal amount must be positive.");
+      } else {
+        balance -= amount;
+        console.log(`Successfully withdrew $${amount}.`);
+      }
+    },
+
+    checkBalance: function () {
+      console.log(`Current Balance: $${balance}`);
+      return balance;
+    },
+
+    checkBankProfile: function () {
+      // Using 'this' to access the object's public properties
+      console.log("--- Bank Profile ---");
+      console.log(`Holder: ${this.accountHolder}`);
+      console.log(`Mobile: ${this.mobile}`);
+      console.log(`Email: ${this.email}`);
+      console.log(`Balance: $${balance}`); // Accessing closure variable
+      console.log("--------------------");
+    }
+  };
+}
+
+// --- Testing the Factory Function ---
+
+const myAccount = createBankAccount("John Doe", "123-456-7890", "john@example.com", 1000);
+
+myAccount.checkBankProfile();
+myAccount.deposit(500);
+myAccount.withdraw(200);
+myAccount.checkBalance();
+
+// Demonstrating Independent Methods (call/apply)
+const externalProfileViewer = myAccount.checkBankProfile;
+
+console.log("\nUsing .call() to execute method independently:");
+// We 'call' the method and pass 'myAccount' as the 'this' context
+externalProfileViewer.call(myAccount); 
+
+
+
+
+
+let str='laksh';
+console.log(Object()._proto_);
+//I want to call and bind all properties by using the this for every object that we calling and binding.
+
+
+
+let str = "laksh";
+
+console.log("String Prototype:", str.__proto__);
+console.log("Object Prototype:", str.__proto__.__proto__);
+console.log("End of Prototype:", str.__proto__.__proto__.__proto__);
+
+
+// Create Objects
+const person1 = {
+    name: "Sahil",
+    age: 20
+};
+
+const person2 = {
+    name: "Laksh",
+    age: 22
+};
+
+// Add a custom method to Object.prototype
+Object.prototype.showDetails = function () {
+    console.log(`Name: ${this.name}, Age: ${this.age}`);
+};
+
+person1.showDetails();
+person2.showDetails();
+
+// Function using 'this'
+function greet(city, country) {
+    console.log(
+        `Hello, My name is ${this.name}. I am ${this.age} years old. I live in ${city}, ${country}.`
+    );
+}
+
+greet.call(person1, "Vadodara", "India");
+
+greet.apply(person2, ["Delhi", "India"]);
+
+const boundFunction = greet.bind(person1, "Mumbai", "India");
+boundFunction();
+
+
+// Function Prototype
+console.log(greet.__proto__ === Function.prototype); // true
+console.log(Function.prototype);
+
+
+// Object Prototype
+console.log(person1.__proto__ === Object.prototype); // true
+console.log(Object.prototype);
+
+// Using 'this' inside an object
+const student = {
+    name: "Rahul",
+    course: "JavaScript",
+
+    display() {
+        console.log(`Student: ${this.name}`);
+        console.log(`Course : ${this.course}`);
+    }
+};
+
+student.display();
+
+
+// Prototype Chain of Object
+console.log(person1.__proto__);
+console.log(person1.__proto__.__proto__);
+
+
+// Checking ownership
+console.log(person1.hasOwnProperty("name"));        // true
+console.log(person1.hasOwnProperty("showDetails")); // false
+
+
+// Listing own properties
+console.log(Object.keys(person1));
+
+
+
+//Return by using the reverse and the bind function
+const obj = {
+    str: "laksh",
+
+    reverse: function () {
+        return this.str.split("").reverse().join("");
+    }
+};
+
+/*
+Make an object()._proto_ in which reverse =function() and call this by this
+
+*/
+
+// Using bind()
+const reverseFn = obj.reverse.bind(obj);
+
+console.log(reverseFn()); // hskal
+
+
+
+Object.prototype.reverse = function () {
+    return this.str.split("").reverse().join("");
+};
+
+const obj = {
+    str: "laksh"
+};
+
+console.log(obj.__proto__.reverse.call(obj)); // hskal
+
+//Simiarly i want to make String Prototype transform(*) i needed 
+String.prototype.transform = function (symbol) {
+    return this.split("").join(symbol);
+};
+
+let str = "laksh";
+
+console.log(str.transform("*")); // l*a*k*s*h
+console.log(str.transform("-")); // l-a-k-s-h
+
+
+
+//Now some qs given for the practice 
+
+Object().__proto__.sendDepositEmail = function (amount) {
+  console.log(`To ${this.__accountHolderName} Laxman,
+    This is to inform you that amount of Rs.${amount} is deposited`);
+};
+Object().__proto__.sendWithdrawEmail = function (amount) {
+    console.log(`To ${this.__accountHolderName} Laxman,
+    This is to inform you that amount of Rs.${amount} is withdraw`)
+};
+class Bank {
+  // Private Properties and Methods
+  #percentageInProfit = 1.5;
+  #calculatePercentage() {
+    console.log(
+      `Your income will be calculated by ${this.#percentageInProfit} * ${this.balance}`
+    );
+  }
+  // Private Properties and Methods
+
+  static bankCode = 'CBIN0078';
+  static getBankCode() {
+    return `Bank Code: ${this.bankCode}`;
+  }
+
+  constructor(name, mobile, email, amount = 0) {
+    this.__accountHolderName = name;
+    this.mobile = mobile;
+    this._email = email;
+    this.balance = amount;
+  }
+
+  set email(emailvalue) {
+    this._email = emailvalue;
+  }
+
+  get email() {
+    return this._email;
+  }
+
+  deposit(amount) {
+    this.balance += Number(amount);
+
+    console.log(
+      `Amount of Rs. ${amount} is Deposited by ${this.__accountHolderName}`
+    );
+  }
+  checkBalance() {
+    console.log(`Your balance is ${this.balance}`);
+  }
+  withdraw(amount) {
+    if (amount !== undefined && amount !== 0) {
+      if (this.balance <= 0 || this.balance < amount) {
+        console.log('Insufficient Balance');
+        // console.log(InsufficientFundEmail.call(this, amount));
+      } else {
+        this.balance -= amount;
+        console.log(`Amount Withdrawn : Rs ${amount}`);
+        console.log(this);
+
+        let sendEmail = sendWithdrawEmail.bind(
+          this,
+          amount,
+          this.__accountHolderName
+        );
+        console.log(sendEmail());
+      }
+    } else {
+      console.log(`Please Enter amount to Withdraw(----AMOUNT-----)`);
+    }
+  }
+  getPercentage() {
+    console.log(`The Percetage is ${this.#percentageInProfit}`);
+    this.#calculatePercentage();
+  }
+  checkBankProfile() {
+    const { _accountHolderName, mobile, email, balance } = this;
+    console.log(`Account Holder = ${_accountHolderName} `);
+    console.log(`Mobile no. = ${mobile}`);
+    console.log(`Email = ${email}`);
+    console.log(`Account Balance = ${Number(balance)}`);
+  }
+}
+
+function sendWithdrawEmail(amount, name) {
+  return `To ${name},
+    This is to inform you that amount of Rs.${amount} is withdrawn | Available Balance is ${this.balance}`;
+}
+
+function InsufficientFundEmail(amount) {
+  return `To ${this.accountHolderName},
+    You're trying to withdraw Balance then available Rs .${amount}`;
+}
+
+let obj1 = new Bank('Raj', '5959561000', 'raj45@gmail.com', 522000);
+
+obj1.deposit(9000);
+// Object().__proto__.sendDepositEmail.call(obj1, 9000);
+obj1.withdraw(9000);
+
+Object().__proto__.sendWithdrawEmail = function (amount) {
+    console.log(`To ${this.__accountHolderName} Laxman,
+    This is to inform you that amount of Rs.${amount-deposit} is withdraw`)
+};
+
+console.log(obj1);
+
+//DOM
+<html>
+    <head>
+        <style>
+            <li></li>
+        </style>
+    </head>
+</html>

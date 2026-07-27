@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Random Quote Generator</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background-color: #f4f4f9;
+        margin: 0;
+      }
+      .card {
+        background: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        max-width: 500px;
+        width: 100%;
+      }
+      .quote {
+        font-size: 1.5rem;
+        font-style: italic;
+        color: #333;
+        margin-bottom: 10px;
+      }
+      .author {
+        font-size: 1.1rem;
+        color: #666;
+        margin-bottom: 25px;
+      }
+      button {
+        background-color: #007bff;
+        color: white;
+        border: none;
+        padding: 12px 24px;
+        font-size: 1rem;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      button:hover {
+        background-color: #0056b3;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <p class="quote" id="quote-text">
+        "Click the button below to get inspired."
+      </p>
+      <p class="author" id="quote-author"></p>
+      <button id="quote-btn">New Quote</button>
+    </div>
+
+    <script>
+      // 1. Array of quote objects
+      const quotes = [
+        {
+          text: "The only way to do great work is to love what you do.",
+          author: "Steve Jobs",
+        },
+        {
+          text: "Life is what happens when you're busy making other plans.",
+          author: "John Lennon",
+        },
+        {
+          text: "The future belongs to those who believe in the beauty of their dreams.",
+          author: "Eleanor Roosevelt",
+        },
+        {
+          text: "Success is not final, failure is not fatal: it is the courage to continue that counts.",
+          author: "Winston Churchill",
+        },
+        {
+          text: "Do what you can, with what you have, where you are.",
+          author: "Theodore Roosevelt",
+        },
+      ];
+
+      // 2. Select DOM elements
+      const quoteText = document.getElementById("quote-text");
+      const quoteAuthor = document.getElementById("quote-author");
+      const quoteBtn = document.getElementById("quote-btn");
+
+      // 3. Function to change the quote
+      function generateQuote() {
+        // Pick a random index based on array length
+        const randomIndex = Math.floor(Math.random() * quotes.length);
+        const randomQuote = quotes[randomIndex];
+
+        // Update the DOM text content
+        quoteText.textContent = `"${randomQuote.text}"`;
+        quoteAuthor.textContent = `- ${randomQuote.author}`;
+      }
+
+      // 4. Add click event listener to the button
+      quoteBtn.addEventListener("click", generateQuote);
+    </script>
+  </body>
+</html>
