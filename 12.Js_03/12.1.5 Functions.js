@@ -617,12 +617,3 @@ Object().__proto__.sendWithdrawEmail = function (amount) {
 };
 
 console.log(obj1);
-
-//DOM
-<html>
-    <head>
-        <style>
-            <li></li>
-        </style>
-    </head>
-</html>

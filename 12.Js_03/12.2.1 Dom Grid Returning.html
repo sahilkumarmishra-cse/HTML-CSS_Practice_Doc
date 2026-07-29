@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Drawing Board</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      body {
+        background: #c7d3c0;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 25px;
+        gap: 20px;
+      }
+
+      #drawing-board {
+        width: 75vw;
+        height: 75vh;
+        background: #e8f5e9;
+        border: 2px solid gray;
+        border-radius: 20px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .drawing {
+        width: 10px;
+        height: 10px;
+        background: red;
+        position: absolute;
+        border-radius: 50%;
+      }
+
+      .controls {
+        width: 75vw;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        padding: 15px 20px;
+        background: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      }
+
+      .control-group {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      button {
+        padding: 8px 18px;
+        border: none;
+        border-radius: 8px;
+        background: #ef5350;
+        color: white;
+        cursor: pointer;
+        font-size: 14px;
+      }
+
+      button:hover {
+        background: #d32f2f;
+      }
+
+      input[type="range"] {
+        width: 180px;
+        cursor: pointer;
+      }
+
+      input[type="color"] {
+        width: 40px;
+        height: 40px;
+        border: none;
+        cursor: pointer;
+        background: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="drawing-board"></div>
+
+    <div class="controls">
+      <button id="clear-board">Clear</button>
+
+      <div class="control-group">
+        <strong>Brush Size</strong>
+        <input type="range" id="slider" min="0" max="50" value="10" />
+      </div>
+
+      <div class="control-group">
+        <label for="colorPicker"><strong>Color</strong></label>
+        <input type="color" id="colorPicker" value="#ff0000" />
+      </div>
+    </div>
+  </body>
+</html>
+
+const products = [ { productId: 101, name: "Wireless Mouse", price: 19.99,
+quantity: 50, brand: "Logitech" }, { productId: 102, name: "Mechanical
+Keyboard", price: 79.99, quantity: 30, brand: "Redragon" }, { productId: 103,
+name: "Gaming Headset", price: 49.99, quantity: 25, brand: "HyperX" }, {
+productId: 104, name: "USB-C Charger", price: 24.99, quantity: 60, brand:
+"Anker" }, { productId: 105, name: "Bluetooth Speaker", price: 39.99, quantity:
+40, brand: "JBL" }, { productId: 106, name: "Smart Watch", price: 199.99,
+quantity: 15, brand: "Samsung" }, { productId: 107, name: "Laptop Stand", price:
+34.99, quantity: 35, brand: "AmazonBasics" }, { productId: 108, name: "External
+SSD", price: 129.99, quantity: 20, brand: "Samsung" }, { productId: 109, name:
+"HD Webcam", price: 59.99, quantity: 18, brand: "Logitech" }, { productId: 110,
+name: "Wireless Earbuds", price: 89.99, quantity: 45, brand: "Sony" }, {
+productId: 111, name: "Power Bank", price: 29.99, quantity: 55, brand: "Mi" }, {
+productId: 112, name: "Monitor 24-inch", price: 179.99, quantity: 12, brand:
+"Dell" }, { productId: 113, name: "Graphics Tablet", price: 69.99, quantity: 14,
+brand: "XP-Pen" }, { productId: 114, name: "Gaming Chair", price: 249.99,
+quantity: 8, brand: "Green Soul" }, { productId: 115, name: "Desk Lamp", price:
+22.99, quantity: 32, brand: "jsjjs" }
