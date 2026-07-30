@@ -4,7 +4,6 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Drawing Board</title>
-
     <style>
       * {
         margin: 0;
@@ -12,7 +11,6 @@
         box-sizing: border-box;
         user-select: none;
       }
-
       body {
         font-family: Arial, sans-serif;
         display: flex;
@@ -21,14 +19,50 @@
         min-height: 100vh;
         background-color: #1a1a1a;
         padding: 20px;
+        transition: background-color 0.3s ease;
       }
-
       .container {
         background-color: #ffffff;
         padding: 40px;
         border-radius: 4px;
         width: 100%;
         max-width: 1100px;
+        transition: background-color 0.3s ease;
+      }
+
+      /* Theme Controls Bar */
+      .theme-container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+        margin-bottom: 25px;
+        font-size: 16px;
+        font-weight: bold;
+      }
+      .theme-btn {
+        padding: 8px 16px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 13px;
+        transition: all 0.2s ease;
+      }
+      .theme-btn.active {
+        outline: 2px solid #000;
+      }
+      #btnDark {
+        background-color: #000000;
+        color: #ffffff;
+      }
+      #btnLight {
+        background-color: #ffffff;
+        color: #000000;
+      }
+      #btnBW {
+        background-color: #e0e0e0;
+        color: #000000;
       }
 
       #drawingBoard {
@@ -40,8 +74,8 @@
         background-color: #ffffff;
         position: relative;
         overflow: hidden;
+        transition: background-color 0.3s ease;
       }
-
       .controls {
         margin-top: 35px;
         display: flex;
@@ -49,7 +83,6 @@
         justify-content: space-between;
         width: 100%;
       }
-
       .clear-btn {
         background-color: #ff4d4d;
         color: white;
@@ -59,20 +92,7 @@
         cursor: pointer;
         font-size: 14px;
       }
-
-      .brush-control {
-        display: flex;
-        align-items: center;
-        gap: 15px;
-        font-size: 15px;
-        font-weight: 500;
-      }
-
-      .brush-control input[type="range"] {
-        width: 150px;
-        cursor: pointer;
-      }
-
+      .brush-control,
       .color-control {
         display: flex;
         align-items: center;
@@ -80,7 +100,10 @@
         font-size: 15px;
         font-weight: 500;
       }
-
+      .brush-control input[type="range"] {
+        width: 150px;
+        cursor: pointer;
+      }
       .color-box {
         width: 32px;
         height: 32px;
@@ -89,28 +112,72 @@
         background: none;
         padding: 0;
       }
-
-      /* Border-radius forces each non-smooth stamp into a circle */
       .circle-stamp {
         position: absolute;
         border-radius: 50%;
         transform: translate(-50%, -50%);
         pointer-events: none;
       }
+
+      /* Theme Class Variations */
+      body.theme-dark {
+        background-color: #121212;
+      }
+      body.theme-dark .container {
+        background-color: #1e1e1e;
+        color: #ffffff;
+      }
+      body.theme-dark #drawingBoard {
+        background-color: #2d2d2d;
+        border-color: #4444ff;
+      }
+
+      body.theme-light {
+        background-color: #f5f5f5;
+      }
+      body.theme-light .container {
+        background-color: #ffffff;
+        color: #000000;
+      }
+      body.theme-light #drawingBoard {
+        background-color: #ffffff;
+        border-color: #0000ff;
+      }
+
+      body.theme-bw {
+        background-color: #7f7f7f;
+      }
+      body.theme-bw .container {
+        background-color: #ffffff;
+        color: #000000;
+      }
+      body.theme-bw #drawingBoard {
+        background-color: #ffffff;
+        border-color: #000000;
+      }
+      body.theme-bw .circle-stamp {
+        filter: grayscale(100%) !important;
+      }
     </style>
   </head>
-  <body>
+  <body class="theme-light">
     <div class="container">
+      <!-- Theme Layout Header Interface -->
+      <div class="theme-container">
+        <span>Change Theme based :</span>
+        <button class="theme-btn" id="btnDark">Dark</button>
+        <button class="theme-btn active" id="btnLight">Light</button>
+        <button class="theme-btn" id="btnBW">Black and White</button>
+      </div>
+
       <div id="drawingBoard"></div>
 
       <div class="controls">
         <button class="clear-btn" id="clearBtn">Clear</button>
-
         <div class="brush-control">
           <label for="brushSize">Brush Size</label>
           <input type="range" id="brushSize" min="2" max="40" value="8" />
         </div>
-
         <div class="color-control">
           <label for="colorPicker">Color</label>
           <input
@@ -124,14 +191,20 @@
     </div>
 
     <script>
-      //1
+      //1.Find the element by their Ids and storing them in one const variable
       const board = document.getElementById("drawingBoard");
       const clearBtn = document.getElementById("clearBtn");
       const brushSizeInput = document.getElementById("brushSize");
       const colorPicker = document.getElementById("colorPicker");
 
+      const btnDark = document.getElementById("btnDark");
+      const btnLight = document.getElementById("btnLight");
+      const btnBW = document.getElementById("btnBW");
+
+      //2.Initialising the variable whose value can be changed time by time based on the "Mouse Events e" and "Keyboard Events "
       let isDrawing = false;
 
+      //3.Making function that can stores the all the mouse events as well as drawing board location details and checking all the codition to render the each mouse events b droping the circular stamps with the specifiacations and the design with the inline css or the internal css or the internal script not external.
       function getMousePos(e) {
         const rect = board.getBoundingClientRect();
         return {
@@ -140,29 +213,27 @@
         };
       }
 
-      //2 Drops a raw circular stamp element at mouse position updates
+      //4.Render or drop the Stamps based on the coditions with styling applying to each stamps
       function dropCircleStamp(x, y) {
         const size = brushSizeInput.value;
         const stamp = document.createElement("div");
-
         stamp.className = "circle-stamp";
         stamp.style.width = `${size}px`;
         stamp.style.height = `${size}px`;
         stamp.style.backgroundColor = colorPicker.value;
         stamp.style.left = `${x}px`;
         stamp.style.top = `${y}px`;
-
         board.appendChild(stamp);
       }
 
-      //3
+      //5.Function to runs the code simultaneously when the Mouse is moved,stops as many times when function is true and called
       function startDrawing(e) {
         isDrawing = true;
         const pos = getMousePos(e);
         dropCircleStamp(pos.x, pos.y);
       }
 
-      function draw(e) {
+      functihon draw(e) {
         if (!isDrawing) return;
         const pos = getMousePos(e);
         dropCircleStamp(pos.x, pos.y);
@@ -172,15 +243,96 @@
         isDrawing = false;
       }
 
-      //4
+      //6.
       clearBtn.addEventListener("click", () => {
         board.innerHTML = "";
       });
 
-      //4.1
       board.addEventListener("mousedown", startDrawing);
       board.addEventListener("mousemove", draw);
       window.addEventListener("mouseup", stopDrawing);
+
+      //7.New Updates from here of all events related to the Keyboard events
+
+      // Helper function to update size on all existing drawn stamps
+      function updateExistingStampsSize(newSize) {
+        const stamps = board.querySelectorAll(".circle-stamp");
+        stamps.forEach((stamp) => {
+          stamp.style.width = `${newSize}px`;
+          stamp.style.height = `${newSize}px`;
+        });
+      }
+
+      // Helper function to apply colors and reset grayscale filter natively
+      function updateExistingStampsColor(newColor) {
+        const stamps = board.querySelectorAll(".circle-stamp");
+        stamps.forEach((stamp) => {
+          stamp.style.backgroundColor = newColor;
+          stamp.style.filter = "grayscale(0%)"; // Forces the filter scale back to 0%
+        });
+      }
+
+      // --- Keyboard Arrow Scale Modifier Logic ---
+      window.addEventListener("keydown", (e) => {
+        let currentValue = parseInt(brushSizeInput.value);
+        const max = parseInt(brushSizeInput.max);
+        const min = parseInt(brushSizeInput.min);
+        let sizeChanged = false;
+
+        if (e.key === "ArrowUp" || e.key === "ArrowRight") {
+          e.preventDefault();
+          if (currentValue < max) {
+            brushSizeInput.value = currentValue + 1;
+            sizeChanged = true;
+          }
+        } else if (e.key === "ArrowDown" || e.key === "ArrowLeft") {
+          e.preventDefault();
+          if (currentValue > min) {
+            brushSizeInput.value = currentValue - 1;
+            sizeChanged = true;
+          }
+        }
+
+        if (sizeChanged) {
+          updateExistingStampsSize(brushSizeInput.value);
+        }
+      });
+
+      // Update size when manually dragging the slider element
+      brushSizeInput.addEventListener("input", () => {
+        updateExistingStampsSize(brushSizeInput.value);
+      });
+
+      // --- Fixed Dynamic Coloring Engine ---
+      // Fires both instantly on choosing an color AND when interacting near the input area
+      colorPicker.addEventListener("change", () => {
+        updateExistingStampsColor(colorPicker.value);
+      });
+
+      colorPicker.addEventListener("input", () => {
+        updateExistingStampsColor(colorPicker.value);
+      });
+
+      colorPicker.addEventListener("mouseleave", () => {
+        updateExistingStampsColor(colorPicker.value);
+      });
+
+      // --- Theme Selector Logic Hooks ---
+      function setActiveTheme(themeClass, activeBtn) {
+        document.body.className = themeClass;
+        [btnDark, btnLight, btnBW].forEach((btn) =>
+          btn.classList.remove("active"),
+        );
+        activeBtn.classList.add("active");
+      }
+
+      btnDark.addEventListener("click", () =>
+        setActiveTheme("theme-dark", btnDark),
+      );
+      btnLight.addEventListener("click", () =>
+        setActiveTheme("theme-light", btnLight),
+      );
+      btnBW.addEventListener("click", () => setActiveTheme("theme-bw", btnBW));
     </script>
   </body>
 </html>
